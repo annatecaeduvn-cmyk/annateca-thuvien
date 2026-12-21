@@ -140,4 +140,936 @@
       <div class="flex items-center gap-3">
         <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7B3FA0] via-[#A855F7] to-[#EC4899] shadow-md">
           <svg viewBox="0 0 40 40" class="h-7 w-7" aria-hidden="true">
-            <path d="M20 7 L24 16 L34 17 L26.5 23.5 L29 33 L20 27.5 L11 33 L13.5 23.5
+            <path d="M20 7 L24 16 L34 17 L26.5 23.5 L29 33 L20 27.5 L11 33 L13.5 23.5 L6 17 L16 16 Z" fill="#FACC15"/>
+            <circle cx="20" cy="21" r="4.5" fill="#EC4899"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-lg font-bold tracking-tight bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#DB2777] bg-clip-text text-transparent sm:text-xl leading-none">
+            ANNATECA THƯ VIỆN SỐ
+          </h1>
+          <p class="mt-0.5 text-xs font-medium text-purple-700/80">
+            Tạo thẻ giáo cụ tự động • Tông tím rực rỡ & chuẩn 10 lĩnh vực
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-1.5 text-xs font-bold text-[#7B3FA0]">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          Kho đã lưu: <span id="inventoryCountBadge">0</span>
+        </span>
+        <button type="button" onclick="scrollToSection('inventorySection')" class="rounded-2xl border border-purple-200 bg-white px-3.5 py-2 text-xs font-bold text-[#7B3FA0] hover:bg-purple-50 transition cursor-pointer">
+          Xem kho
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6">
+
+    <!-- PHẦN 1: QUY TRÌNH TẢI ẢNH + AI PHÂN LOẠI + XEM TRƯỚC THẺ -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+      <!-- CỘT TRÁI: TẢI ẢNH & THÔNG TIN -->
+      <section class="space-y-5 lg:col-span-5 xl:col-span-5">
+
+        <!-- Bước 1: Khu vực Chụp / Tải ảnh + Hướng dẫn -->
+        <div class="rounded-3xl border-2 border-purple-200 bg-white p-5 shadow-lg shadow-purple-900/5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-base font-bold text-[#4C1D95]">1. Chụp / Tải ảnh giáo cụ</h2>
+            <span class="rounded-full bg-gradient-to-r from-purple-100 to-pink-100 px-2.5 py-0.5 text-[11px] font-bold text-[#7B3FA0]">
+              Tự chỉnh sáng & tách nền
+            </span>
+          </div>
+
+          <!-- Vùng kéo thả / Chọn ảnh -->
+          <div id="uploadDropZone" class="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-purple-300 bg-gradient-to-br from-purple-50/80 via-pink-50/40 to-sky-50/60 p-5 text-center transition">
+            <div class="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm">
+              📸
+            </div>
+            <p class="text-sm font-bold text-[#6D28D9]">Kéo thả ảnh giáo cụ vào đây</p>
+            <p class="mt-1 text-xs text-slate-500">Hỗ trợ JPG, PNG, WEBP • Tự kiểm tra độ nét, tách nền & AI điền thẻ</p>
+
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 w-full">
+              <label for="fileInputGallery" class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#7B3FA0] to-[#A855F7] px-3.5 py-2.5 text-xs font-bold text-white shadow hover:opacity-95 transition cursor-pointer">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                Chọn ảnh từ máy
+                <input id="fileInputGallery" type="file" accept="image/*" class="hidden" />
+              </label>
+
+              <label for="fileInputCamera" class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 rounded-2xl border-2 border-purple-200 bg-white px-3.5 py-2.5 text-xs font-bold text-[#7B3FA0] hover:bg-purple-50 transition cursor-pointer">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Chụp trực tiếp
+                <input id="fileInputCamera" type="file" accept="image/*" capture="environment" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Bảng Hướng dẫn chụp / up ảnh -->
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs">
+            <div class="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-3">
+              <div class="mb-1 flex items-center gap-1 font-extrabold text-emerald-800">
+                ✅ Ảnh ĐƯỢC NHẬN
+              </div>
+              <ul class="space-y-1 text-[11px] font-medium text-emerald-900/90 list-disc pl-4">
+                <li>Rõ nét, đủ sáng, nhìn thấy trọn vẹn giáo cụ ở giữa khung hình.</li>
+                <li>Nền đơn giản (bàn gỗ, tường/sàn sáng màu) để dễ tách nền.</li>
+                <li>Mỗi ảnh chỉ chụp <strong>1 bộ giáo cụ</strong> hoặc 1 đầu sách.</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-rose-200 bg-rose-50/80 p-3">
+              <div class="mb-1 flex items-center gap-1 font-extrabold text-rose-800">
+                ❌ Ảnh BỊ TỪ CHỐI
+              </div>
+              <ul class="space-y-1 text-[11px] font-medium text-rose-900/90 list-disc pl-4">
+                <li>Ảnh bị mờ, nhòe do rung tay hoặc tối đen / thiếu sáng.</li>
+                <li>Có tay người hoặc vật lạ che khuất một phần giáo cụ.</li>
+                <li>Chụp quá xa hoặc gom nhiều giáo cụ vào 1 khung hình.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Trạng thái xử lý AI -->
+          <div id="statusBox" class="hidden rounded-2xl border p-3.5 text-xs font-semibold">
+            <div class="flex items-center gap-2.5">
+              <span id="statusSpinner" class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-[#7B3FA0] border-t-transparent"></span>
+              <span id="statusMessage">Đang xử lý ảnh...</span>
+            </div>
+            <p id="statusSub" class="mt-1 pl-6 text-[11px] font-medium opacity-85"></p>
+          </div>
+        </div>
+
+        <!-- Bước 2: Thông tin AI tự điền & Vị trí lưu trữ -->
+        <div id="editorCard" class="rounded-3xl border-2 border-purple-200 bg-white p-5 shadow-lg shadow-purple-900/5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-base font-bold text-[#4C1D95]">2. Thông tin thẻ (AI tự điền)</h2>
+            <span id="sharpnessBadge" class="hidden rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+              Độ nét tốt
+            </span>
+          </div>
+
+          <!-- Ô DUY NHẤT BẠN TỰ ĐIỀN: VỊ TRÍ LƯU TRỮ -->
+          <div class="rounded-2xl border-2 border-sky-300 bg-sky-50/70 p-3">
+            <label for="locationInput" class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-sky-800">
+              📍 Vị trí lưu trữ (chỉ cần tự điền ô này)
+            </label>
+            <input id="locationInput" type="text" placeholder="VD: Kệ A2, Phòng Giác quan..." class="w-full rounded-xl border border-sky-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="sm:col-span-2">
+              <label for="categorySelect" class="mb-1 block text-xs font-bold uppercase tracking-wider text-purple-400">Lĩnh vực (AI tự chọn)</label>
+              <select id="categorySelect" class="w-full rounded-xl border border-purple-100 bg-purple-50/50 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#7B3FA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200">
+              </select>
+            </div>
+            <div>
+              <label for="codeDisplayInput" class="mb-1 block text-xs font-bold uppercase tracking-wider text-purple-400">Mã tự động</label>
+              <input id="codeDisplayInput" type="text" readonly placeholder="Chờ ảnh..." class="w-full rounded-xl border border-purple-200 bg-purple-50 px-3 py-2.5 text-xs font-extrabold text-[#7B3FA0] focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="titleInput" class="mb-1 block text-xs font-bold uppercase tracking-wider text-purple-400">Tên giáo cụ / Sách</label>
+            <input id="titleInput" type="text" placeholder="AI sẽ tự điền khi bạn tải ảnh lên..." class="w-full rounded-xl border border-purple-100 bg-purple-50/40 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#7B3FA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="ageInput" class="mb-1 block text-xs font-bold uppercase tracking-wider text-purple-400">Độ tuổi phù hợp</label>
+              <input id="ageInput" type="text" placeholder="VD: 3 – 6 tuổi" class="w-full rounded-xl border border-purple-100 bg-purple-50/40 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#7B3FA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200" />
+            </div>
+            <div>
+              <label for="priceInput" class="mb-1 block text-xs font-bold uppercase tracking-wider text-purple-400">Định giá (VNĐ)</label>
+              <input id="priceInput" type="text" placeholder="VD: 250.000 đ" class="w-full rounded-xl border border-purple-100 bg-purple-50/40 px-3 py-2.5 text-sm font-bold text-emerald-700 focus:border-[#7B3FA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200" />
+            </div>
+          </div>
+
+          <div>
+            <label for="guideInput" class="mb-1 block text-xs font-bold uppercase tracking-wider text-purple-400">Ghi chú / Hướng dẫn sơ</label>
+            <textarea id="guideInput" rows="2" placeholder="AI sẽ tự gợi ý sau khi nhận diện ảnh..." class="w-full resize-none rounded-xl border border-purple-100 bg-purple-50/40 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#7B3FA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
+            <button id="btnSaveToInventory" type="button" disabled class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#7B3FA0] to-[#A855F7] px-4 py-3 text-sm font-bold text-white shadow-md shadow-purple-300/60 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-45 transition cursor-pointer">
+              <span>Xác nhận & Lưu vào kho</span>
+            </button>
+            <button id="btnDownloadCard" type="button" disabled class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#EC4899] to-[#F59E0B] px-4 py-3 text-sm font-bold text-white shadow-md shadow-pink-200 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-45 transition cursor-pointer">
+              <span>Tải ảnh thẻ (.PNG)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI: XEM TRƯỚC THẺ GIÁO CỤ (TÔNG TÍM RỰC RỠ, BO GÓC ĐỒNG NHẤT) -->
+      <section class="flex flex-col items-center lg:col-span-7 xl:col-span-7">
+        <div class="mb-4 flex w-full max-w-[680px] flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex rounded-2xl border border-purple-200 bg-white p-1 shadow-sm">
+            <button id="btnPortrait" type="button" onclick="setOrientation('portrait')" class="rounded-xl bg-purple-100 px-3.5 py-1.5 text-xs font-bold text-[#6D28D9] transition cursor-pointer">
+              Khổ dọc (3:4)
+            </button>
+            <button id="btnLandscape" type="button" onclick="setOrientation('landscape')" class="rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-[#6D28D9] transition cursor-pointer">
+              Khổ ngang (4:3)
+            </button>
+          </div>
+
+          <div class="inline-flex rounded-2xl border border-purple-200 bg-white p-1 shadow-sm text-xs">
+            <button id="fitContainBtn" type="button" onclick="setImageFit('contain')" class="rounded-xl bg-purple-100 px-3 py-1.5 font-bold text-[#6D28D9] cursor-pointer">
+              Vừa khung
+            </button>
+            <button id="fitCoverBtn" type="button" onclick="setImageFit('cover')" class="rounded-xl px-3 py-1.5 font-semibold text-slate-500 cursor-pointer">
+              Phủ kín
+            </button>
+          </div>
+        </div>
+
+        <div class="flex w-full items-start justify-center overflow-x-auto pb-4">
+          <div id="annatecaCard" class="ann-card card-portrait relative flex flex-col justify-between overflow-hidden">
+
+            <!-- HEADER THẺ TÔNG TÍM GRADIENT BO TRÒN -->
+            <div class="relative bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] px-5 py-4 text-center rounded-b-[28px] shadow-sm">
+              <div class="flex items-center justify-center gap-2">
+                <span class="text-lg">⭐</span>
+                <h2 class="font-display text-2xl font-bold tracking-wide text-white drop-shadow-sm">
+                  ANNATECA THƯ VIỆN SỐ
+                </h2>
+                <span class="text-lg">✨</span>
+              </div>
+              <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+                <span id="cardCodeBadge" class="rounded-full bg-white/95 px-3.5 py-0.5 font-display text-sm font-bold text-[#7B3FA0] shadow-sm">
+                  Mã: ANN-00-0000
+                </span>
+                <span id="cardCategoryBadge" class="rounded-full bg-[#FACC15] px-3.5 py-0.5 text-xs font-extrabold text-[#4C1D95] shadow-sm">
+                  Chờ phân loại
+                </span>
+              </div>
+            </div>
+
+            <!-- BODY THẺ -->
+            <div id="cardBody" class="relative z-10 flex flex-1 flex-col gap-3.5 p-5">
+              <!-- KHUNG ẢNH ĐÃ TÁCH NỀN TRÊN NỀN TÍM PASTEL STUDIO, BO GÓC ĐỒNG NHẤT -->
+              <div id="cardImageFrame" class="studio-bg relative flex flex-1 min-h-[245px] items-center justify-center overflow-hidden rounded-[26px] border-[3px] border-purple-300 shadow-inner">
+                <img id="cardImg" src="" alt="Ảnh giáo cụ" class="hidden h-full w-full object-contain rounded-[22px] p-2.5 drop-shadow-md" />
+                <div id="cardEmptyPlaceholder" class="flex flex-col items-center justify-center p-6 text-center text-purple-400">
+                  <div class="mb-2 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/90 text-3xl shadow-sm">📷</div>
+                  <p class="text-sm font-bold text-purple-700">Chưa có ảnh giáo cụ</p>
+                  <p class="mt-1 max-w-[230px] text-xs text-purple-500">Tải ảnh lên để tự làm sáng, tách nền và ghép lên nền tím studio đồng bộ</p>
+                </div>
+              </div>
+
+              <!-- TÊN GIÁO CỤ -->
+              <div class="rounded-[20px] border-2 border-purple-200 bg-purple-50/60 px-4 py-2.5 text-center">
+                <h3 id="cardTitle" class="font-display text-xl font-bold leading-snug text-[#4C1D95]">
+                  Chờ tải ảnh nhận diện...
+                </h3>
+              </div>
+
+              <!-- 2 HỘP THÔNG TIN NHỎ (ĐỘ TUỔI & ĐỊNH GIÁ) -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-[20px] border-2 border-pink-200 bg-pink-50/90 p-2.5">
+                  <span class="inline-block rounded-full bg-pink-400 px-2.5 py-0.5 text-[10px] font-extrabold text-white">👶 Độ tuổi</span>
+                  <div id="cardAge" class="font-display mt-1 text-sm font-bold text-pink-900">—</div>
+                </div>
+                <div class="rounded-[20px] border-2 border-amber-200 bg-amber-50/90 p-2.5">
+                  <span class="inline-block rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-950">🏷️ Giá trị</span>
+                  <div id="cardPrice" class="font-display mt-1 text-sm font-bold text-amber-900">—</div>
+                </div>
+              </div>
+
+              <!-- VỊ TRÍ LƯU TRỮ (NỔI BẬT XANH DA TRỜI) -->
+              <div class="rounded-[20px] border-2 border-sky-200 bg-sky-50/90 p-2.5">
+                <span class="inline-block rounded-full bg-sky-400 px-2.5 py-0.5 text-[10px] font-extrabold text-white">📍 Vị trí lưu trữ</span>
+                <div id="cardLocation" class="font-display mt-1 text-sm font-bold text-sky-950">Chưa cập nhật</div>
+              </div>
+
+              <!-- GHI CHÚ / HƯỚNG DẪN SƠ -->
+              <div class="rounded-[20px] border-2 border-purple-200 bg-purple-50/80 p-2.5">
+                <span class="inline-block rounded-full bg-purple-500 px-2.5 py-0.5 text-[10px] font-extrabold text-white">📝 Ghi chú</span>
+                <p id="cardGuide" class="mt-1 text-xs font-medium leading-relaxed text-purple-950">
+                  Thông tin hướng dẫn sử dụng sẽ tự động điền khi AI nhận diện xong ảnh.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PHẦN 2: KHO GIÁO CỤ ĐÃ LƯU -->
+    <section id="inventorySection" class="rounded-3xl border-2 border-purple-200 bg-white p-5 shadow-lg shadow-purple-900/5 sm:p-6">
+      <div class="flex flex-col gap-4 border-b border-purple-100 pb-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="font-display text-lg font-bold text-[#4C1D95]">Kho giáo cụ đã lưu</h2>
+          <p class="text-xs font-medium text-slate-500">Lưu trực tiếp trên trình duyệt • Xuất CSV để dán thẳng vào Google Sheets Master Plan</p>
+        </div>
+        <button type="button" onclick="exportInventoryCSV()" class="inline-flex items-center gap-1.5 rounded-2xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow hover:bg-emerald-700 transition cursor-pointer">
+          Xuất Excel / CSV
+        </button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="sm:col-span-2">
+          <input id="searchInventoryInput" type="text" placeholder="Tìm theo tên giáo cụ, mã code hoặc vị trí lưu trữ..." class="w-full rounded-xl border border-purple-100 bg-purple-50/40 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#7B3FA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200" />
+        </div>
+        <div>
+          <select id="filterCategorySelect" class="w-full rounded-xl border border-purple-100 bg-purple-50/40 px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#7B3FA0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-200">
+            <option value="ALL">Tất cả lĩnh vực</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="inventoryGrid" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="inventoryEmpty" class="py-12 text-center">
+        <p class="text-sm font-bold text-purple-500">Kho hiện đang trống</p>
+        <p class="mt-1 text-xs text-slate-400">Hãy tải hoặc chụp ảnh giáo cụ đầu tiên ở phía trên để bắt đầu nhập kho.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Danh sách 10 lĩnh vực chuẩn Annateca (Đã đổi CU -> CL)
+    const CATEGORIES = [
+      { code: 'PL', name: 'Thực hành cuộc sống', color: '#F27935' },
+      { code: 'SE', name: 'Giác quan', color: '#E95280' },
+      { code: 'LA', name: 'Ngôn ngữ', color: '#2BA2D9' },
+      { code: 'MA', name: 'Toán học', color: '#7B3FA0' },
+      { code: 'CL', name: 'Văn hóa', color: '#22A86B' },
+      { code: 'AR', name: 'Nghệ thuật & Âm nhạc', color: '#F59E0B' },
+      { code: 'MO', name: 'Vận động', color: '#EF4444' },
+      { code: 'OT', name: 'Bổ trợ khác', color: '#0EA5E9' },
+      { code: '00', name: 'Chờ phân loại', color: '#6B7280' },
+      { code: 'BK', name: 'Sách', color: '#4F46E5' }
+    ];
+
+    const STORAGE_KEY = 'annateca_digital_library_inventory_v2';
+    let inventory = loadInventory();
+    let currentEnhancedDataUrl = '';
+    let currentBaseCode = '';
+    let currentFullCode = '';
+    let pendingDuplicateResolve = null;
+
+    const fileInputGallery = document.getElementById('fileInputGallery');
+    const fileInputCamera = document.getElementById('fileInputCamera');
+    const uploadDropZone = document.getElementById('uploadDropZone');
+    const statusBox = document.getElementById('statusBox');
+    const statusSpinner = document.getElementById('statusSpinner');
+    const statusMessage = document.getElementById('statusMessage');
+    const statusSub = document.getElementById('statusSub');
+    const sharpnessBadge = document.getElementById('sharpnessBadge');
+
+    const categorySelect = document.getElementById('categorySelect');
+    const codeDisplayInput = document.getElementById('codeDisplayInput');
+    const titleInput = document.getElementById('titleInput');
+    const ageInput = document.getElementById('ageInput');
+    const priceInput = document.getElementById('priceInput');
+    const locationInput = document.getElementById('locationInput');
+    const guideInput = document.getElementById('guideInput');
+    const btnSaveToInventory = document.getElementById('btnSaveToInventory');
+    const btnDownloadCard = document.getElementById('btnDownloadCard');
+
+    const cardImg = document.getElementById('cardImg');
+    const cardEmptyPlaceholder = document.getElementById('cardEmptyPlaceholder');
+    const annatecaCard = document.getElementById('annatecaCard');
+    const cardBody = document.getElementById('cardBody');
+    const cardImageFrame = document.getElementById('cardImageFrame');
+
+    const searchInventoryInput = document.getElementById('searchInventoryInput');
+    const filterCategorySelect = document.getElementById('filterCategorySelect');
+
+    function initApp() {
+      categorySelect.innerHTML = CATEGORIES.map(
+        c => `<option value="${c.code}">${c.code} — ${c.name}</option>`
+      ).join('');
+      categorySelect.value = '00';
+
+      filterCategorySelect.innerHTML = `<option value="ALL">Tất cả lĩnh vực</option>` + CATEGORIES.map(
+        c => `<option value="${c.code}">${c.code} — ${c.name}</option>`
+      ).join('');
+
+      renderInventory();
+      updateCardPreview();
+    }
+
+    function loadInventory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveInventory() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(inventory));
+      } catch (e) {
+        showToast('Bộ nhớ trình duyệt đã đầy, hãy xuất CSV và xóa bớt ảnh cũ!', '⚠️');
+      }
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    let toastTimer;
+    function showToast(msg, icon = '✨') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 3200);
+    }
+
+    function setStatus(type, mainText, subText = '') {
+      statusBox.classList.remove('hidden', 'border-purple-200', 'bg-purple-50', 'text-[#7B3FA0]', 'border-red-200', 'bg-red-50', 'text-red-700', 'border-emerald-200', 'bg-emerald-50', 'text-emerald-700');
+      if (type === 'loading') {
+        statusBox.classList.add('border-purple-200', 'bg-purple-50', 'text-[#7B3FA0]');
+        statusSpinner.classList.remove('hidden');
+      } else if (type === 'error') {
+        statusBox.classList.add('border-red-200', 'bg-red-50', 'text-red-700');
+        statusSpinner.classList.add('hidden');
+      } else {
+        statusBox.classList.add('border-emerald-200', 'bg-emerald-50', 'text-emerald-700');
+        statusSpinner.classList.add('hidden');
+      }
+      statusMessage.textContent = mainText;
+      statusSub.textContent = subText;
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function enhanceAndCheckSharpness(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxDim = 1280;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+
+          ctx.filter = 'brightness(1.08) contrast(1.08) saturate(1.06)';
+          ctx.drawImage(img, 0, 0, w, h);
+          ctx.filter = 'none';
+
+          const sampleW = 240;
+          const sampleH = Math.max(120, Math.round((h * sampleW) / w));
+          const sCanvas = document.createElement('canvas');
+          sCanvas.width = sampleW;
+          sCanvas.height = sampleH;
+          const sCtx = sCanvas.getContext('2d');
+          sCtx.drawImage(canvas, 0, 0, sampleW, sampleH);
+          const imageData = sCtx.getImageData(0, 0, sampleW, sampleH).data;
+
+          const gray = new Float32Array(sampleW * sampleH);
+          for (let i = 0; i < sampleW * sampleH; i++) {
+            gray[i] = 0.299 * imageData[i * 4] + 0.587 * imageData[i * 4 + 1] + 0.114 * imageData[i * 4 + 2];
+          }
+
+          let sum = 0, sumSq = 0, count = 0;
+          for (let y = 1; y < sampleH - 1; y++) {
+            for (let x = 1; x < sampleW - 1; x++) {
+              const idx = y * sampleW + x;
+              const lap = gray[idx - sampleW] + gray[idx + sampleW] + gray[idx - 1] + gray[idx + 1] - 4 * gray[idx];
+              sum += lap;
+              sumSq += lap * lap;
+              count++;
+            }
+          }
+          const mean = sum / count;
+          const variance = sumSq / count - mean * mean;
+
+          const imgDataFull = ctx.getImageData(0, 0, w, h);
+          const d = imgDataFull.data;
+          const corners = [0, (w - 1) * 4, ((h - 1) * w) * 4, ((h - 1) * w + (w - 1)) * 4];
+          let bgR = 0, bgG = 0, bgB = 0;
+          corners.forEach(i => { bgR += d[i]; bgG += d[i + 1]; bgB += d[i + 2]; });
+          bgR /= 4; bgG /= 4; bgB /= 4;
+
+          for (let i = 0; i < d.length; i += 4) {
+            const dist = Math.abs(d[i] - bgR) + Math.abs(d[i + 1] - bgG) + Math.abs(d[i + 2] - bgB);
+            if (dist < 42 && (d[i] > 185 && d[i + 1] > 185 && d[i + 2] > 185)) {
+              d[i + 3] = 0;
+            }
+          }
+          ctx.putImageData(imgDataFull, 0, 0);
+
+          const enhancedDataUrl = canvas.toDataURL('image/png');
+          resolve({
+            dataUrl: enhancedDataUrl,
+            base64: enhancedDataUrl.split(',')[1],
+            sharpness: Math.round(variance),
+            isBlurry: variance < 55
+          });
+        };
+        img.onerror = () => reject(new Error('Không thể đọc tệp ảnh'));
+        img.src = url;
+      });
+    }
+
+    async function analyzeImageWithGemini(base64Data) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const promptText = `Bạn là chuyên gia thư viện giáo cụ Montessori của ANNATECA.
+Hãy quan sát kỹ ảnh chụp này và nhận diện chính xác tên giáo cụ hoặc cuốn sách thực tế bằng tiếng Việt.
+Phân loại vào đúng 1 trong 10 mã lĩnh vực sau:
+- PL: Thực hành cuộc sống
+- SE: Giác quan
+- LA: Ngôn ngữ
+- MA: Toán học
+- CL: Văn hóa (Culture)
+- AR: Nghệ thuật và âm nhạc
+- MO: Vận động
+- OT: Bổ trợ khác
+- 00: Chờ phân loại
+- BK: Sách
+
+Trả về JSON gồm: name, categoryCode, ageRange, estimatedPrice, guide.`;
+
+      const payload = {
+        contents: [{
+          role: 'user',
+          parts: [
+            { text: promptText },
+            { inlineData: { mimeType: 'image/png', data: base64Data } }
+          ]
+        }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              name: { type: 'STRING' },
+              categoryCode: { type: 'STRING' },
+              ageRange: { type: 'STRING' },
+              estimatedPrice: { type: 'STRING' },
+              guide: { type: 'STRING' }
+            },
+            required: ['name', 'categoryCode', 'ageRange', 'estimatedPrice', 'guide']
+          }
+        }
+      };
+
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error('Không thể kết nối AI nhận diện');
+      const result = await response.json();
+      const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Không nhận được kết quả từ AI');
+      return JSON.parse(text);
+    }
+
+    function generateNewBaseCode(catCode) {
+      const prefix = `ANN-${catCode}-`;
+      let maxNum = 0;
+      inventory.forEach(item => {
+        const base = item.baseCode || '';
+        if (base.startsWith(prefix)) {
+          const numPart = parseInt(base.replace(prefix, ''), 10);
+          if (!isNaN(numPart) && numPart > maxNum) maxNum = numPart;
+        }
+      });
+      return `${prefix}${String(maxNum + 1).padStart(4, '0')}`;
+    }
+
+    function askDuplicateModal(existingItem, baseCode, existingCount, nextCode) {
+      return new Promise(resolve => {
+        document.getElementById('duplicateModalMessage').textContent =
+          `Ảnh / giáo cụ "${existingItem.name}" đã có trong hệ thống (mã gốc ${baseCode}). Bạn có muốn thêm bộ mới không?`;
+        document.getElementById('dupBaseCode').textContent = baseCode;
+        document.getElementById('dupExistingCount').textContent = `${existingCount} bộ`;
+        document.getElementById('dupNextCode').textContent = nextCode;
+
+        const modal = document.getElementById('duplicateModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        pendingDuplicateResolve = resolve;
+      });
+    }
+
+    document.getElementById('btnDupCancel').addEventListener('click', () => {
+      document.getElementById('duplicateModal').classList.add('hidden');
+      document.getElementById('duplicateModal').classList.remove('flex');
+      if (pendingDuplicateResolve) pendingDuplicateResolve(false);
+    });
+    document.getElementById('btnDupConfirm').addEventListener('click', () => {
+      document.getElementById('duplicateModal').classList.add('hidden');
+      document.getElementById('duplicateModal').classList.remove('flex');
+      if (pendingDuplicateResolve) pendingDuplicateResolve(true);
+    });
+
+    async function handleIncomingFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Vui lòng chọn tệp hình ảnh hợp lệ!', '⚠️');
+        return;
+      }
+
+      setStatus('loading', 'Đang chỉnh sáng, tách nền & kiểm tra độ nét...', 'Vui lòng chờ trong giây lát');
+      sharpnessBadge.classList.add('hidden');
+
+      try {
+        const qc = await enhanceAndCheckSharpness(file);
+        if (qc.isBlurry) {
+          setStatus(
+            'error',
+            'Ảnh quá mờ hoặc không nhận diện được giáo cụ. Vui lòng chụp lại rõ nét hơn!',
+            `Chỉ số độ nét: ${qc.sharpness} (tối thiểu 55)`
+          );
+          showToast('Ảnh quá mờ, đã từ chối nhận diện!', '⚠️');
+          return;
+        }
+
+        currentEnhancedDataUrl = qc.dataUrl;
+        sharpnessBadge.textContent = `Độ nét tốt (${qc.sharpness})`;
+        sharpnessBadge.classList.remove('hidden');
+
+        btnDownloadCard.disabled = false;
+        btnSaveToInventory.disabled = false;
+        updateCardPreview();
+
+        setStatus('loading', 'AI đang tự động nhận diện & điền thông tin...', 'Phân loại theo 10 lĩnh vực chuẩn Annateca');
+        const aiResult = await analyzeImageWithGemini(qc.base64);
+
+        const validCat = CATEGORIES.some(c => c.code === aiResult.categoryCode) ? aiResult.categoryCode : '00';
+        const detectedName = (aiResult.name || '').trim() || 'Giáo cụ chưa đặt tên';
+
+        const normName = normalizeText(detectedName);
+        const matches = inventory.filter(item => normalizeText(item.name) === normName);
+
+        let baseCode = '';
+        let fullCode = '';
+        if (matches.length > 0) {
+          baseCode = matches[0].baseCode;
+          const nextIdx = matches.length + 1;
+          const suggestedSubCode = `${baseCode}.${nextIdx}`;
+          const confirmAdd = await askDuplicateModal(matches[0], baseCode, matches.length, suggestedSubCode);
+          if (!confirmAdd) {
+            setStatus('error', 'Đã hủy thêm giáo cụ trùng lặp.', 'Bạn có thể tải ảnh giáo cụ khác.');
+            return;
+          }
+          fullCode = suggestedSubCode;
+        } else {
+          baseCode = generateNewBaseCode(validCat);
+          fullCode = `${baseCode}.1`;
+        }
+
+        currentBaseCode = baseCode;
+        currentFullCode = fullCode;
+
+        categorySelect.value = validCat;
+        codeDisplayInput.value = fullCode;
+        titleInput.value = detectedName;
+        ageInput.value = aiResult.ageRange || '2 – 6 tuổi';
+        priceInput.value = aiResult.estimatedPrice || 'Đang cập nhật';
+        guideInput.value = aiResult.guide || '';
+
+        updateCardPreview();
+        setStatus(
+          'success',
+          `Đã nhận diện: ${detectedName}`,
+          `Mã: ${fullCode} • Hãy điền ô "Vị trí lưu trữ" rồi bấm Lưu hoặc Tải thẻ PNG.`
+        );
+        showToast(`AI đã điền xong thẻ: ${detectedName}`, '✅');
+      } catch (err) {
+        console.error(err);
+        setStatus(
+          'error',
+          'Không kết nối được AI tự động (khi chạy ngoài Gemini).',
+          'Ảnh đã được chỉnh sáng & tách nền sẵn! Bạn có thể tự điền tên rồi tải thẻ PNG.'
+        );
+      }
+    }
+
+    function updateCardPreview() {
+      const cat = CATEGORIES.find(c => c.code === categorySelect.value) || CATEGORIES.find(c => c.code === '00');
+      const code = currentFullCode || codeDisplayInput.value.trim() || 'ANN-00-0000';
+
+      document.getElementById('cardCodeBadge').textContent = `Mã: ${code}`;
+      document.getElementById('cardCategoryBadge').textContent = `${cat.code} • ${cat.name}`;
+      document.getElementById('cardTitle').textContent = titleInput.value.trim() || 'Chờ tải ảnh nhận diện...';
+      document.getElementById('cardAge').textContent = ageInput.value.trim() || '—';
+      document.getElementById('cardPrice').textContent = priceInput.value.trim() || '—';
+      document.getElementById('cardLocation').textContent = locationInput.value.trim() || 'Chưa cập nhật';
+      document.getElementById('cardGuide').textContent = guideInput.value.trim() || 'Thông tin hướng dẫn sử dụng sẽ tự động điền khi AI nhận diện xong ảnh.';
+
+      if (currentEnhancedDataUrl) {
+        cardImg.src = currentEnhancedDataUrl;
+        cardImg.classList.remove('hidden');
+        cardEmptyPlaceholder.classList.add('hidden');
+      } else {
+        cardImg.src = '';
+        cardImg.classList.add('hidden');
+        cardEmptyPlaceholder.classList.remove('hidden');
+      }
+    }
+
+    function setOrientation(mode) {
+      const btnP = document.getElementById('btnPortrait');
+      const btnL = document.getElementById('btnLandscape');
+      if (mode === 'portrait') {
+        annatecaCard.classList.remove('card-landscape');
+        annatecaCard.classList.add('card-portrait');
+        cardBody.className = 'relative z-10 flex flex-1 flex-col gap-3.5 p-5';
+        cardImageFrame.classList.remove('w-[52%]');
+        btnP.className = 'rounded-xl bg-purple-100 px-3.5 py-1.5 text-xs font-bold text-[#6D28D9] transition cursor-pointer';
+        btnL.className = 'rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-[#6D28D9] transition cursor-pointer';
+      } else {
+        annatecaCard.classList.remove('card-portrait');
+        annatecaCard.classList.add('card-landscape');
+        cardBody.className = 'relative z-10 flex flex-1 flex-row items-stretch gap-4 p-5';
+        cardImageFrame.classList.add('w-[52%]');
+        btnL.className = 'rounded-xl bg-purple-100 px-3.5 py-1.5 text-xs font-bold text-[#6D28D9] transition cursor-pointer';
+        btnP.className = 'rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-[#6D28D9] transition cursor-pointer';
+      }
+    }
+
+    function setImageFit(fit) {
+      cardImg.classList.remove('object-cover', 'object-contain', 'p-2.5');
+      if (fit === 'cover') {
+        cardImg.classList.add('object-cover');
+        document.getElementById('fitCoverBtn').className = 'rounded-xl bg-purple-100 px-3 py-1.5 font-bold text-[#6D28D9] cursor-pointer';
+        document.getElementById('fitContainBtn').className = 'rounded-xl px-3 py-1.5 font-semibold text-slate-500 cursor-pointer';
+      } else {
+        cardImg.classList.add('object-contain', 'p-2.5');
+        document.getElementById('fitContainBtn').className = 'rounded-xl bg-purple-100 px-3 py-1.5 font-bold text-[#6D28D9] cursor-pointer';
+        document.getElementById('fitCoverBtn').className = 'rounded-xl px-3 py-1.5 font-semibold text-slate-500 cursor-pointer';
+      }
+    }
+
+    function saveCurrentItemToInventory() {
+      if (!currentEnhancedDataUrl || !titleInput.value.trim()) {
+        showToast('Vui lòng tải ảnh và có tên giáo cụ trước khi lưu!', '⚠️');
+        return;
+      }
+
+      const newItem = {
+        id: Date.now().toString(),
+        code: currentFullCode || codeDisplayInput.value.trim() || generateNewBaseCode(categorySelect.value) + '.1',
+        baseCode: currentBaseCode || (codeDisplayInput.value.trim().split('.')[0]),
+        name: titleInput.value.trim(),
+        categoryCode: categorySelect.value,
+        ageRange: ageInput.value.trim(),
+        price: priceInput.value.trim(),
+        location: locationInput.value.trim() || 'Chưa cập nhật',
+        guide: guideInput.value.trim(),
+        imageDataUrl: currentEnhancedDataUrl
+      };
+
+      inventory.unshift(newItem);
+      saveInventory();
+      renderInventory();
+      showToast(`Đã lưu ${newItem.code} vào kho!`, '✅');
+    }
+
+    async function downloadCurrentCardPNG(customFilename = null) {
+      if (!currentEnhancedDataUrl) {
+        showToast('Chưa có ảnh giáo cụ để xuất thẻ!', '⚠️');
+        return;
+      }
+      const prevTransform = annatecaCard.style.transform;
+      const prevMargin = annatecaCard.style.marginBottom;
+      annatecaCard.style.transform = 'none';
+      annatecaCard.style.marginBottom = '0';
+
+      try {
+        await document.fonts.ready;
+        const canvas = await html2canvas(annatecaCard, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: null,
+          logging: false
+        });
+        const safeName = normalizeText(titleInput.value).replace(/\s+/g, '-') || 'giao-cu';
+        const link = document.createElement('a');
+        link.download = customFilename || `${codeDisplayInput.value || 'ANN'}_${safeName}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+        showToast('Đã tải ảnh thẻ PNG về máy!', '📥');
+      } catch (e) {
+        showToast('Có lỗi khi tạo ảnh PNG', '❌');
+      } finally {
+        annatecaCard.style.transform = prevTransform;
+        annatecaCard.style.marginBottom = prevMargin;
+      }
+    }
+
+    function renderInventory() {
+      const q = normalizeText(searchInventoryInput.value);
+      const filterCat = filterCategorySelect.value;
+
+      const filtered = inventory.filter(item => {
+        const matchCat = filterCat === 'ALL' || item.categoryCode === filterCat;
+        const hay = normalizeText(`${item.name} ${item.code} ${item.location}`);
+        return matchCat && (!q || hay.includes(q));
+      });
+
+      document.getElementById('inventoryCountBadge').textContent = inventory.length;
+      const grid = document.getElementById('inventoryGrid');
+      const empty = document.getElementById('inventoryEmpty');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const cat = CATEGORIES.find(c => c.code === item.categoryCode) || CATEGORIES[8];
+        return `
+          <div class="flex flex-col overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-sm transition hover:shadow-md">
+            <div class="flex items-center gap-3 p-3">
+              <img src="${item.imageDataUrl}" alt="${item.name}" class="h-20 w-20 flex-shrink-0 rounded-xl border border-purple-100 studio-bg object-contain p-1" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="rounded-full px-2 py-0.5 text-[10px] font-bold text-white" style="background:${cat.color};">${cat.code}</span>
+                  <span class="text-[11px] font-extrabold text-[#7B3FA0]">${item.code}</span>
+                </div>
+                <h3 class="mt-1 truncate text-sm font-bold text-[#2B213A]">${item.name}</h3>
+                <p class="mt-0.5 text-[11px] text-sky-700 font-semibold truncate">📍 ${item.location}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 border-t border-purple-100 bg-purple-50/40 text-xs font-bold">
+              <button type="button" onclick="loadItemAndDownload('${item.id}')" class="py-2 text-[#7B3FA0] hover:bg-purple-100 transition cursor-pointer">
+                Tải thẻ lại
+              </button>
+              <button type="button" onclick="deleteInventoryItem('${item.id}')" class="border-l border-purple-100 py-2 text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                Xóa
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadItemAndDownload(id) {
+      const item = inventory.find(x => x.id === id);
+      if (!item) return;
+      currentEnhancedDataUrl = item.imageDataUrl;
+      currentBaseCode = item.baseCode;
+      currentFullCode = item.code;
+      categorySelect.value = item.categoryCode;
+      codeDisplayInput.value = item.code;
+      titleInput.value = item.name;
+      ageInput.value = item.ageRange;
+      priceInput.value = item.price;
+      locationInput.value = item.location;
+      guideInput.value = item.guide;
+      btnSaveToInventory.disabled = false;
+      btnDownloadCard.disabled = false;
+      updateCardPreview();
+      await downloadCurrentCardPNG(`${item.code}_${normalizeText(item.name).replace(/\s+/g, '-')}.png`);
+    }
+
+    function deleteInventoryItem(id) {
+      inventory = inventory.filter(x => x.id !== id);
+      saveInventory();
+      renderInventory();
+      showToast('Đã xóa mục khỏi kho', '🗑️');
+    }
+
+    function exportInventoryCSV() {
+      if (inventory.length === 0) {
+        showToast('Kho đang trống, chưa có dữ liệu để xuất CSV!', '⚠️');
+        return;
+      }
+      const headers = ['Mã đầy đủ', 'Mã gốc', 'Tên giáo cụ', 'Mã lĩnh vực', 'Lĩnh vực', 'Độ tuổi', 'Định giá', 'Vị trí lưu trữ', 'Ghi chú / Hướng dẫn'];
+      const rows = inventory.map(item => {
+        const cat = CATEGORIES.find(c => c.code === item.categoryCode) || CATEGORIES[8];
+        return [
+          item.code, item.baseCode, item.name, item.categoryCode, cat.name,
+          item.ageRange, item.price, item.location, item.guide
+        ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(',');
+      });
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ANNATECA_Kho-Giao-Cu.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file CSV thành công!', '📊');
+    }
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      uploadDropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        uploadDropZone.classList.add('drop-active');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      uploadDropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        uploadDropZone.classList.remove('drop-active');
+      });
+    });
+    uploadDropZone.addEventListener('drop', e => {
+      const file = e.dataTransfer.files[0];
+      if (file) handleIncomingFile(file);
+    });
+
+    fileInputGallery.addEventListener('change', e => {
+      if (e.target.files[0]) handleIncomingFile(e.target.files[0]);
+      e.target.value = '';
+    });
+    fileInputCamera.addEventListener('change', e => {
+      if (e.target.files[0]) handleIncomingFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    [categorySelect, titleInput, ageInput, priceInput, locationInput, guideInput].forEach(el => {
+      el.addEventListener('input', updateCardPreview);
+      el.addEventListener('change', () => {
+        if (el === categorySelect && currentBaseCode) {
+          const newBase = generateNewBaseCode(categorySelect.value);
+          currentBaseCode = newBase;
+          currentFullCode = `${newBase}.1`;
+          codeDisplayInput.value = currentFullCode;
+        }
+        updateCardPreview();
+      });
+    });
+
+    btnSaveToInventory.addEventListener('click', saveCurrentItemToInventory);
+    btnDownloadCard.addEventListener('click', () => downloadCurrentCardPNG());
+    searchInventoryInput.addEventListener('input', renderInventory);
+    filterCategorySelect.addEventListener('change', renderInventory);
+
+    initApp();
+  </script>
+</body>
+</html>
