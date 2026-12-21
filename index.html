@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANNATECA THƯ VIỆN SỐ — Tạo Thẻ Giáo Cụ Tự Động</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- html2canvas CDN để xuất thẻ PNG sắc nét -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --ann-purple: #7B3FA0;
+      --ann-purple-light: #A855F7;
+      --ann-pink: #EC4899;
+      --ann-yellow: #FACC15;
+      --ann-blue: #38BDF8;
+      --accent: #7B3FA0;
+      --accent-soft: #F3E8FF;
+      --accent-border: #D8B4FE;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #F3E8FF 0%, #FCE7F3 45%, #E0F2FE 100%);
+      color: #2B213A;
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+    }
+
+    .ann-card {
+      background: #FFFFFF;
+      border: 4px solid #A855F7;
+      border-radius: 36px;
+      box-shadow:
+        0 20px 45px -12px rgba(123, 63, 160, 0.28),
+        0 6px 0 0 #9333EA;
+      transition: all 0.25s ease;
+    }
+
+    .card-portrait {
+      width: 500px;
+      min-height: 670px;
+    }
+
+    .card-landscape {
+      width: 680px;
+      min-height: 500px;
+    }
+
+    .studio-bg {
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #F3E8FF 58%, #E9D5FF 100%);
+    }
+
+    @media (max-width: 1180px) {
+      .card-landscape {
+        transform: scale(0.86);
+        transform-origin: top center;
+        margin-bottom: -70px;
+      }
+    }
+    @media (max-width: 640px) {
+      .card-portrait {
+        transform: scale(0.68);
+        transform-origin: top center;
+        margin-bottom: -210px;
+      }
+      .card-landscape {
+        transform: scale(0.5);
+        transform-origin: top center;
+        margin-bottom: -250px;
+      }
+    }
+
+    .drop-active {
+      border-color: #7B3FA0 !important;
+      background-color: #F3E8FF !important;
+      transform: scale(1.01);
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #C084FC; border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased pb-12">
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="fixed top-5 right-5 z-[70] hidden items-center gap-2 rounded-2xl bg-[#3B0764] px-4 py-3 text-sm font-medium text-white shadow-2xl transition-all max-w-sm">
+    <span id="toast-icon">✨</span>
+    <span id="toast-text">Thông báo</span>
+  </div>
+
+  <!-- MODAL XÁC NHẬN TRÙNG LẶP -->
+  <div id="duplicateModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#2E1065]/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border-2 border-purple-200 bg-white p-6 shadow-2xl">
+      <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl">
+        ⚠️
+      </div>
+      <h3 class="font-display text-xl font-bold text-[#2B213A]">Phát hiện giáo cụ trùng lặp</h3>
+      <p id="duplicateModalMessage" class="mt-2 text-sm leading-relaxed text-slate-600">
+        Ảnh / giáo cụ này đã có trong hệ thống. Bạn có muốn thêm bộ mới không?
+      </p>
+      <div class="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+        <div class="flex justify-between font-semibold">
+          <span>Mã gốc đã có:</span>
+          <span id="dupBaseCode" class="font-bold text-[#7B3FA0]">ANN-00-0001</span>
+        </div>
+        <div class="mt-1 flex justify-between font-semibold">
+          <span>Số bộ hiện tại trong kho:</span>
+          <span id="dupExistingCount">1</span>
+        </div>
+        <div class="mt-1 flex justify-between font-semibold">
+          <span>Mã bộ mới sẽ cấp:</span>
+          <span id="dupNextCode" class="font-extrabold text-emerald-700">ANN-00-0001.2</span>
+        </div>
+      </div>
+      <div class="mt-5 grid grid-cols-2 gap-3">
+        <button id="btnDupCancel" type="button" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          Không, hủy
+        </button>
+        <button id="btnDupConfirm" type="button" class="rounded-2xl bg-gradient-to-r from-[#7B3FA0] to-[#A855F7] px-4 py-2.5 text-sm font-bold text-white shadow-md hover:opacity-95 transition cursor-pointer">
+          Có, thêm mới
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 border-b border-purple-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7B3FA0] via-[#A855F7] to-[#EC4899] shadow-md">
+          <svg viewBox="0 0 40 40" class="h-7 w-7" aria-hidden="true">
+            <path d="M20 7 L24 16 L34 17 L26.5 23.5 L29 33 L20 27.5 L11 33 L13.5 23.5
